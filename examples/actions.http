@@ -16,3 +16,24 @@ Content-Type: application/json
   "destination": "Reef",
   "now": 415
 }
+
+###
+
+POST {{base}}/v1/actions/enroll-trial
+Content-Type: application/json
+
+{
+  "trial": "Saturday batch",
+  "passengers": ["p0", "p1", "p2", "p3"]
+}
+
+###
+
+POST {{base}}/v1/actions/record-punctuality
+Content-Type: application/json
+
+{
+  "sailings": [
+    {"trial": "Saturday batch", "sailing": "W19", "on_time": 3, "received": 601}
+  ]
+}

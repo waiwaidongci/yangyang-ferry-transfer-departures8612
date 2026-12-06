@@ -19,3 +19,12 @@
 | 13 | `find-journeys` | keys, release |
 | 14 | `explain-connection` | eligible, rule_version |
 | 15 | `bulletin` | selected_sequences |
+| 16 | `enroll-trial` | enrolled, groups |
+| 17 | `record-outcomes` | applied |
+| 18 | `record-punctuality` | applied |
+| 19 | `trial-report` | reported_on_time, direct_priority |
+| 20 | `find-journeys` | ordering, keys |
+| 21 | `record-outcomes` | applied |
+| 22 | `trial-report` | direct_priority, comparison |
+| 23 | `find-journeys` | group, ordering, keys |
+| 24 | `find-journeys` | group, ordering, keys |

@@ -55,6 +55,31 @@ class OperatorWorkflow(FerryCase):
         self.assertEqual(after["reason"], "insufficient_layover")
         self.assertEqual(after["rule_version"], 1)
 
+    def test_trial_actions_are_registered_and_round_trip(self):
+        self.load_minimal()
+        enrolled = self.dispatch("enroll-trial", {
+            "trial": "batch", "passengers": ["p0", "p1", "p2"]})
+        self.assertEqual(enrolled["groups"], {"original": 2, "direct": 1})
+        self.dispatch("record-punctuality", {"sailings": [
+            {"trial": "batch", "sailing": "D", "on_time": 2, "received": 500}]})
+        self.dispatch("record-outcomes", {"outcomes": [
+            {"trial": "batch", "passenger": "p1", "sailing": "D",
+             "on_time": True, "received": 501}]})
+        report = self.dispatch("trial-report", {"trial": "batch"})
+        self.assertEqual(report["reported_on_time"], 2)
+        self.assertEqual(report["direct_priority"], True)
+
+    def test_bad_trial_rows_are_rejected_without_losing_the_batch(self):
+        self.load_minimal()
+        result = self.dispatch("record-outcomes", {"outcomes": [
+            {"trial": "missing", "passenger": "p0", "sailing": "D",
+             "on_time": True, "received": 500},
+            {"trial": "batch", "passenger": "p1", "sailing": "D",
+             "on_time": 1, "received": 500},
+        ]})
+        self.assertEqual(result["applied"], 0)
+        self.assertEqual([row["row"] for row in result["rejected"]], [0, 1])
+
     def test_persisted_release_rejects_archived_mutation_after_restart(self):
         harness = PersistedCase()
         harness.setUp()

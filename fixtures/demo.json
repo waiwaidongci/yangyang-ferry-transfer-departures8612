@@ -253,5 +253,168 @@
         "unknown": null
       }
     }
+  },
+  {
+    "action": "enroll-trial",
+    "data": {
+      "trial": "Saturday batch",
+      "passengers": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "expect": {
+      "enrolled": 4,
+      "groups": {
+        "original": 2,
+        "direct": 2
+      }
+    }
+  },
+  {
+    "action": "record-outcomes",
+    "data": {
+      "outcomes": [
+        {
+          "trial": "Saturday batch",
+          "passenger": "p1",
+          "sailing": "W19",
+          "on_time": true,
+          "received": 600
+        },
+        {
+          "trial": "Saturday batch",
+          "passenger": "p3",
+          "sailing": "W19",
+          "on_time": true,
+          "received": 600
+        }
+      ]
+    },
+    "expect": {
+      "applied": 2
+    }
+  },
+  {
+    "action": "record-punctuality",
+    "data": {
+      "sailings": [
+        {
+          "trial": "Saturday batch",
+          "sailing": "W19",
+          "on_time": 3,
+          "received": 601
+        }
+      ]
+    },
+    "expect": {
+      "applied": 1
+    }
+  },
+  {
+    "action": "trial-report",
+    "data": {
+      "trial": "Saturday batch"
+    },
+    "expect": {
+      "reported_on_time": 3,
+      "direct_priority": true
+    }
+  },
+  {
+    "action": "find-journeys",
+    "data": {
+      "origin": "West",
+      "destination": "Reef",
+      "now": 415,
+      "trial": "Saturday batch",
+      "passenger": "newcomer"
+    },
+    "expect": {
+      "ordering": "direct-first",
+      "keys": [
+        "W19",
+        "W01/P21"
+      ]
+    }
+  },
+  {
+    "action": "record-outcomes",
+    "data": {
+      "outcomes": [
+        {
+          "trial": "Saturday batch",
+          "passenger": "p1",
+          "sailing": "W19",
+          "on_time": false,
+          "received": 620
+        },
+        {
+          "trial": "Saturday batch",
+          "passenger": "p3",
+          "sailing": "W19",
+          "on_time": false,
+          "received": 620
+        }
+      ]
+    },
+    "expect": {
+      "applied": 2
+    }
+  },
+  {
+    "action": "trial-report",
+    "data": {
+      "trial": "Saturday batch"
+    },
+    "expect": {
+      "direct_priority": false,
+      "comparison": {
+        "direct_worst_case": 0.0,
+        "original_best_case": 1.0,
+        "remaining_on_time": 2,
+        "remaining_to_direct": 0,
+        "remaining_to_original": 2,
+        "direct_priority": false
+      }
+    }
+  },
+  {
+    "action": "find-journeys",
+    "data": {
+      "origin": "West",
+      "destination": "Reef",
+      "now": 415,
+      "trial": "Saturday batch",
+      "passenger": "newcomer"
+    },
+    "expect": {
+      "group": null,
+      "ordering": "original",
+      "keys": [
+        "W01/P21",
+        "W19"
+      ]
+    }
+  },
+  {
+    "action": "find-journeys",
+    "data": {
+      "origin": "West",
+      "destination": "Reef",
+      "now": 415,
+      "trial": "Saturday batch",
+      "passenger": "p0"
+    },
+    "expect": {
+      "group": "original",
+      "ordering": "original",
+      "keys": [
+        "W01/P21",
+        "W19"
+      ]
+    }
   }
 ]

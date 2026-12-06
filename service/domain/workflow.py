@@ -1,9 +1,9 @@
 """Sailing operations and dispatcher queries."""
-from . import journeys, notices, timetable, transfers
+from . import journeys, notices, timetable, transfers, trials
 
 
 def configure(db):
-    definitions = timetable.DDL + notices.DDL + transfers.DDL
+    definitions = timetable.DDL + notices.DDL + transfers.DDL + trials.DDL
     for statement in definitions:
         db.execute(statement)
 
@@ -146,4 +146,7 @@ ACTIONS = {
     "departures": inspect_departure, "explain-connection": explain_connection,
     "find-journeys": journeys.search, "bulletin": bulletin,
     "compare-schedules": schedule_diff, "first-per-corridor": journeys.first_departure_per_corridor,
+    "enroll-trial": trials.enroll, "trial-group": trials.trial_group,
+    "record-outcomes": trials.record, "record-punctuality": trials.punctuality,
+    "trial-report": trials.report,
 }
